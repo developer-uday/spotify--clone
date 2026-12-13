@@ -32,6 +32,17 @@ Add messages to the `updates` array in `src/updates-articles.js`. Each entry nee
 
 Updates are shown newest first in the desktop side panel. On smaller screens, use the bell button to open them. Commit and publish the catalog change through the usual GitHub Pages workflow for visitors to see it.
 
+To format part of a message, use text segments with optional `bold` or `italic` flags:
+
+```js
+message: [
+  { text: "Dilruba Dilnasheen", bold: true },
+  { text: " - " },
+  { text: "New tracks have been added to the library", italic: true },
+  { text: "." },
+],
+```
+
 ## Add music to the hosted library
 
 Place music you own or are licensed to redistribute in `public/music`, then add its metadata to `bundledTracks` in `src/catalog.js`. See `public/music/README.md` for the entry format. Anything in this folder is publicly downloadable from the Pages site, so do not add commercial music without redistribution rights. Files selected through **Your files** stay in the browser session and are not uploaded.

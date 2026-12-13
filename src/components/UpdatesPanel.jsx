@@ -1,5 +1,21 @@
 import { Bell, X } from "lucide-react";
 
+function renderMessage(message) {
+  if (typeof message === "string") return message;
+
+  return message.map((part, index) => {
+    if (typeof part === "string") {
+      return <span key={index}>{part}</span>;
+    }
+
+    let content = part.text;
+    if (part.italic) content = <em>{content}</em>;
+    if (part.bold) content = <strong>{content}</strong>;
+
+    return <span key={index}>{content}</span>;
+  });
+}
+
 export default function UpdatesPanel({
   updates,
   isMobile = false,
@@ -57,7 +73,7 @@ export default function UpdatesPanel({
                   {update.title}
                 </h3>
                 <p className="whitespace-pre-wrap text-[11px] leading-relaxed text-[#68716a] dark:text-[#b2bdb4]">
-                  {update.message}
+                  {renderMessage(update.message)}
                 </p>
               </article>
             </li>
