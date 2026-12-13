@@ -4,11 +4,13 @@ import {
   bundledTracks,
   defaultCollections,
   demoTracks,
+  updates,
 } from "./catalog.js";
 import { createDemoAudio } from "./demo-audio.js";
 import Sidebar from "./components/Sidebar.jsx";
 import TrackLibrary from "./components/TrackLibrary.jsx";
 import TopBar from "./components/TopBar.jsx";
+import UpdatesPanel from "./components/UpdatesPanel.jsx";
 import CollectionDialog from "./components/CollectionDialog.jsx";
 import PlaybackQueue from "./components/PlaybackQueue.jsx";
 import PlayerBar from "./components/PlayerBar.jsx";
@@ -83,6 +85,7 @@ function App() {
   const [creatingForTrack, setCreatingForTrack] = useState(null);
   const [openTrackMenu, setOpenTrackMenu] = useState(null);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [isUpdatesOpen, setIsUpdatesOpen] = useState(false);
   const [isQueueOpen, setIsQueueOpen] = useState(false);
   const [isCollectionsMenuOpen, setIsCollectionsMenuOpen] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
@@ -362,7 +365,7 @@ function App() {
         : "Recently added";
 
   return (
-    <div className="grid min-h-screen grid-cols-[248px_minmax(0,1fr)] bg-[#f7f7f1] pb-23.5 text-left text-ink max-[1050px]:grid-cols-[218px_minmax(0,1fr)] max-[760px]:block max-[760px]:pb-35.5 dark:bg-[#151a17]">
+    <div className="grid min-h-screen grid-cols-[248px_minmax(0,1fr)_248px] bg-[#f7f7f1] pb-23.5 text-left text-ink max-[1100px]:grid-cols-[248px_minmax(0,1fr)] max-[1050px]:grid-cols-[218px_minmax(0,1fr)] max-[760px]:block max-[760px]:pb-35.5 dark:bg-[#151a17]">
       <Sidebar
         view={view}
         collections={collections}
@@ -386,6 +389,9 @@ function App() {
           viewHistory={viewHistory}
           isDarkMode={isDarkMode}
           setIsDarkMode={setIsDarkMode}
+          updatesCount={updates.length}
+          isUpdatesOpen={isUpdatesOpen}
+          setIsUpdatesOpen={setIsUpdatesOpen}
           isProfileMenuOpen={isProfileMenuOpen}
           setIsProfileMenuOpen={setIsProfileMenuOpen}
         />
@@ -429,6 +435,16 @@ function App() {
           />
         </main>
       </div>
+
+      <UpdatesPanel updates={updates} />
+
+      {isUpdatesOpen && (
+        <UpdatesPanel
+          updates={updates}
+          isMobile
+          onClose={() => setIsUpdatesOpen(false)}
+        />
+      )}
 
       {isCreatingCollection && (
         <CollectionDialog

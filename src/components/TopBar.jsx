@@ -1,4 +1,4 @@
-import { Minus, Moon, Search, Sun } from "lucide-react";
+import { Bell, Minus, Moon, Search, Sun } from "lucide-react";
 
 export default function TopBar({
   query,
@@ -8,6 +8,9 @@ export default function TopBar({
   viewHistory,
   isDarkMode,
   setIsDarkMode,
+  updatesCount,
+  isUpdatesOpen,
+  setIsUpdatesOpen,
   isProfileMenuOpen,
   setIsProfileMenuOpen,
 }) {
@@ -60,6 +63,25 @@ export default function TopBar({
         title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
       >
         {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
+      </button>
+      <button
+        className="relative hidden size-8 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-[#68716a] hover:bg-[#e8ece2] hover:text-ink max-[1100px]:grid dark:text-[#c0c9c1] dark:hover:bg-[#29332d] dark:hover:text-[#f1f3ed]"
+        onClick={() => setIsUpdatesOpen((open) => !open)}
+        aria-label={
+          isUpdatesOpen
+            ? "Close updates"
+            : `Open updates${updatesCount ? ` (${updatesCount})` : ""}`
+        }
+        aria-controls="mobile-updates-panel"
+        aria-expanded={isUpdatesOpen}
+        title="Updates"
+      >
+        <Bell size={17} />
+        {updatesCount > 0 && (
+          <span className="absolute -top-0.5 -right-0.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-orange px-1 text-[8px] font-bold leading-none text-white">
+            {updatesCount > 99 ? "99+" : updatesCount}
+          </span>
+        )}
       </button>
       <div className="relative ml-auto">
         <button

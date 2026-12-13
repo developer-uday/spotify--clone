@@ -232,6 +232,16 @@ export const bundledTracks = [
     duration: 394,
     art: "art-achchi-lagti-ho",
   },
+  {
+    id: "dilruba-dilnasheen",
+    title: "Dilruba Dilnasheen",
+    artist: "Siddhant Kaushal  Arjun & Zahabiya  Anshul Garg",
+    kind: "bundled",
+    collection: "Bollywood",
+    file: "dilruba-dilnasheen.mp3",
+    duration: 177,
+    art: "art-dilruba-dilnasheen",
+  },
 ];
 
 export const defaultCollections = [
@@ -277,6 +287,7 @@ export const defaultCollections = [
       "suniyan-suniyan",
       "zindagi-bata-de",
       "bairan",
+      "dilruba-dilnasheen",
     ],
   },
 ];
