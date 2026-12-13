@@ -5,7 +5,7 @@ import {
   defaultCollections,
   demoTracks,
 } from "./catalog.js";
-import { updates } from "./updates.js";
+import { updates } from "./updates-articles.js";
 import { createDemoAudio } from "./demo-audio.js";
 import Sidebar from "./components/Sidebar.jsx";
 import TrackLibrary from "./components/TrackLibrary.jsx";
