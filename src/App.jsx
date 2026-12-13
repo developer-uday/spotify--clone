@@ -4,8 +4,8 @@ import {
   bundledTracks,
   defaultCollections,
   demoTracks,
-  updates,
 } from "./catalog.js";
+import { updates } from "./updates.js";
 import { createDemoAudio } from "./demo-audio.js";
 import Sidebar from "./components/Sidebar.jsx";
 import TrackLibrary from "./components/TrackLibrary.jsx";
